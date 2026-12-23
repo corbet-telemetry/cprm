@@ -13,6 +13,7 @@ path = [
   "edge-silence/**",
   "scripts/**",
   "tests/**",
+  "contrib/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "Julian Y. Richard Corbet"

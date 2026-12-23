@@ -34,3 +34,8 @@ for bin in cprm edge-silence; do
   [ "$(env -i "$out" --version)" = "$bin $CIDR_RELEASE_VERSION" ] || { echo "$bin --version does not name $CIDR_RELEASE_VERSION" >&2; exit 1; }
   if grep -a -q -E "$work|$cargo_home|$sysroot" "$out"; then echo "a build path is left in $bin" >&2; exit 1; fi
 done
+
+# The two scripts are released as they are in the commit.
+for script in battery-log nfs-latency-report; do
+  install -m 0644 "contrib/laptop/$script.py" "$CIDR_RELEASE_DIR/$script-v${CIDR_RELEASE_VERSION}.py"
+done

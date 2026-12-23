@@ -6,13 +6,18 @@ project = "cprm"
 kind = "cargo"
 actions = ["fmt", "clippy", "test"]
 
+# contrib/laptop: two measuring scripts a deployment runs as released files.
+[checks.laptop-scripts]
+kind = "commands"
+commands = [["python3", "-I", "contrib/laptop/battery-log.test.py"]]
+
 [render]
 render_schema = 3
 
 [jobs.verify]
 scheduler = "forgejo"
 runs_on = "linux"
-checks = ["rust"]
+checks = ["rust", "laptop-scripts"]
 workflow = "ci"
 command = ["ccid:run-declared-checks"]
 

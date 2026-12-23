@@ -149,9 +149,19 @@ Other nodes push their series, so they have no target.
 ## Releases
 
 Each release is two static Linux binaries, `cprm-v<version>-x86_64-unknown-linux-musl` and
-`edge-silence-v<version>-x86_64-unknown-linux-musl`, with a `SHA256SUMS` file, on the forge's release page. They need no
-libraries at run time: download them, compare the checksums, and run them (`cprm --version` and `edge-silence --version`
+`edge-silence-v<version>-x86_64-unknown-linux-musl`, and the two [laptop scripts](#laptop-measuring-scripts),
+`battery-log-v<version>.py` and `nfs-latency-report-v<version>.py`, with a `SHA256SUMS` file, on the forge's release
+page. The binaries need no libraries at run time: download them, compare the checksums, and run them (`cprm --version` and `edge-silence --version`
 name the release). A release is built from the tagged commit by `.ci/release-build.sh`, only when one is dispatched.
+
+## Laptop measuring scripts
+
+`contrib/laptop/` holds two Python scripts, released as files beside the binaries:
+
+| File | What it does |
+|---|---|
+| `battery-log.py` | Logs discharge sessions while on battery (`run`, `sample`, `summary`); tests in `battery-log.test.py`. |
+| `nfs-latency-report.py` | One journal line per run with the NFS client latency since the last run, from `/proc/self/mountstats`. |
 
 ## Licence
 
